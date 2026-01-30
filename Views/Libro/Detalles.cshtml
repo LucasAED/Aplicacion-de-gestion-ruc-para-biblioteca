@@ -1,0 +1,10 @@
+@model BibliotecaVirtual.Models.Libro
+
+<h2>Detalles del Libro</h2>
+
+<div class="card p-3 shadow-sm">
+    <p><strong>ID:</strong> @Model.IdLibro</p>
+    <p><strong>Nombre del Libro:</strong> @Model.NombreLibro</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">⬅ Volver</a>

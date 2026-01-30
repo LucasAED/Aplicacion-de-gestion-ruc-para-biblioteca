@@ -1,0 +1,16 @@
+@model BibliotecaVirtual.Models.Libro
+
+<h2>Editar Libro</h2>
+
+<form asp-action="Editar" method="post">
+    <input type="hidden" asp-for="IdLibro" />
+
+    <div class="form-group mb-3">
+        <label asp-for="NombreLibro"></label>
+        <input asp-for="NombreLibro" class="form-control" />
+        <span asp-validation-for="NombreLibro" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-warning">✏ Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,30 @@
+﻿@model IEnumerable<BibliotecaVirtual.Models.Libro>
+
+<h2>Lista de Libros</h2>
+
+<a asp-action="Crear" class="btn btn-success mb-3">➕ Nuevo Libro</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre del Libro</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var l in Model)
+    {
+        <tr>
+            <td>@l.IdLibro</td>
+            <td>@l.NombreLibro</td>
+            <td>
+                <a asp-action="Detalles" asp-route-id="@l.IdLibro" class="btn btn-info btn-sm">🔍 Ver</a>
+                <a asp-action="Editar" asp-route-id="@l.IdLibro" class="btn btn-warning btn-sm">✏ Editar</a>
+                <a asp-action="Eliminar" asp-route-id="@l.IdLibro" class="btn btn-danger btn-sm"
+                   onclick="return confirm('¿Seguro que deseas eliminar este libro?');">🗑 Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
